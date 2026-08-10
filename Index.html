@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyPlay - Organize seus estudos</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #222;
+        }
+
+        header {
+            background: #5b4bdb;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 28px;
+        }
+
+        header span {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #666;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #5b4bdb;
+        }
+
+        .main {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 25px;
+        }
+
+        .box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .box h2 {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin: 12px 0 6px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            border: none;
+            border-radius: 8px;
+            padding: 12px 18px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .add-btn {
+            width: 100%;
+            margin-top: 18px;
+            background: #5b4bdb;
+            color: white;
+        }
+
+        .add-btn:hover {
+            background: #4939c5;
+        }
+
+        .task {
+            border: 1px solid #eee;
+            padding: 16px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .task-info {
+            flex: 1;
+        }
+
+        .task-info h3 {
+            margin-bottom: 6px;
+        }
+
+        .task-info p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            opacity: 0.5;
+        }
+
+        .actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .complete-btn {
+            background: #2eaf63;
+            color: white;
+        }
+
+        .delete-btn {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .empty {
+            color: #888;
+            text-align: center;
+            padding: 30px 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+
+        @media (max-width: 800px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .main {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 20px;
+            }
+
+            .container {
+                width: 92%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎮 StudyPlay</h1>
+    <span>Organize. Estude. Conquiste.</span>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h2>Olá, estudante! 👋</h2>
+        <p>Organize suas tarefas e não perca nenhum prazo.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>📚 Total de tarefas</h3>
+            <div class="number" id="total">0</div>
+        </div>
+
+        <div class="card">
+            <h3>⏳ Pendentes</h3>
+            <div class="number" id="pending">0</div>
+        </div>
+
+        <div class="card">
+            <h3>✅ Concluídas</h3>
+            <div class="number" id="completed">0</div>
+        </div>
+
+    </div>
+
+    <div class="main">
+
+        <div class="box">
+
+            <h2>➕ Nova tarefa</h2>
+
+            <label for="taskName">Nome da tarefa</label>
+            <input
+                type="text"
+                id="taskName"
+                placeholder="Ex: Trabalho de História"
+            >
+
+            <label for="subject">Matéria</label>
+            <select id="subject">
+                <option value="Matemática">Matemática</option>
+                <option value="Português">Português</option>
+                <option value="História">História</option>
+                <option value="Geografia">Geografia</option>
+                <option value="Ciências">Ciências</option>
+                <option value="Inglês">Inglês</option>
+                <option value="Programação">Programação</option>
+                <option value="Outra">Outra</option>
+            </select>
+
+            <label for="date">Prazo</label>
+            <input type="date" id="date">
+
+            <button class="add-btn" onclick="addTask()">
+                Adicionar tarefa
+            </button>
+
+        </div>
+
+        <div class="box">
+
+            <h2>📋 Minhas tarefas</h2>
+
+            <div id="taskList">
+                <div class="empty">
+                    Nenhuma tarefa cadastrada.
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>🎮 StudyPlay — Projeto escolar</p>
+</footer>
+
+
+<script>
+
+    let tasks = [];
+
+    function addTask() {
+
+        const name = document.getElementById("taskName").value;
+        const subject = document.getElementById("subject").value;
+        const date = document.getElementById("date").value;
+
+        if (name === "" || date === "") {
+            alert("Preencha o nome da tarefa e o prazo!");
+            return;
+        }
+
+        const task = {
+            id: Date.now(),
+            name: name,
+            subject: subject,
+            date: date,
+            completed: false
+        };
+
+        tasks.push(task);
+
+        document.getElementById("taskName").value = "";
+        document.getElementById("date").value = "";
+
+        renderTasks();
+    }
+
+
+    function completeTask(id) {
+
+        tasks = tasks.map(task => {
+
+            if (task.id === id) {
+                task.completed = !task.completed;
+            }
+
+            return task;
+
+        });
+
+        renderTasks();
+    }
+
+
+    function deleteTask(id) {
+
+        tasks = tasks.filter(task => task.id !== id);
+
+        renderTasks();
+    }
+
+
+    function formatDate(date) {
+
+        const parts = date.split("-");
+
+        return `${parts[2]}/${parts[1]}/${parts[0]}`;
+
+    }
+
+
+    function renderTasks() {
+
+        const list = document.getElementById("taskList");
+
+        list.innerHTML = "";
+
+        if (tasks.length === 0) {
+
+            list.innerHTML = `
+                <div class="empty">
+                    Nenhuma tarefa cadastrada.
+                </div>
+            `;
+
+        } else {
+
+            tasks.forEach(task => {
+
+                const div = document.createElement("div");
+
+                div.className = "task";
+
+                div.innerHTML = `
+
+                    <div class="task-info">
+
+                        <h3 class="${task.completed ? 'completed' : ''}">
+                            ${task.completed ? '✅' : '📌'} ${task.name}
+                        </h3>
+
+                        <p>
+                            📚 ${task.subject}
+                            &nbsp; • &nbsp;
+                            📅 ${formatDate(task.date)}
+                        </p>
+
+                    </div>
+
+                    <div class="actions">
+
+                        <button
+                            class="complete-btn"
+                            onclick="completeTask(${task.id})">
+                            ${task.completed ? '↩️' : '✓'}
+                        </button>
+
+                        <button
+                            class="delete-btn"
+                            onclick="deleteTask(${task.id})">
+                            🗑️
+                        </button>
+
+                    </div>
+
+                `;
+
+                list.appendChild(div);
+
+            });
+
+        }
+
+        updateCounters();
+
+    }
+
+
+    function updateCounters() {
+
+        const total = tasks.length;
+
+        const completed = tasks.filter(
+            task => task.completed
+        ).length;
+
+        const pending = total - completed;
+
+        document.getElementById("total").textContent = total;
+
+        document.getElementById("pending").textContent = pending;
+
+        document.getElementById("completed").textContent = completed;
+
+    }
+
+
+    renderTasks();
+
+</script>
+
+</body>
+  </html>
