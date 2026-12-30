@@ -27,3 +27,6 @@ Gancho nos 2 primeiros segundos, uma virada a cada ~4 s, surpresa no fim, ultima
 
 ## Ja feitos (nao repetir)
 Voce vs objetos (ovo, melancia, coco, tijolo, diamante); Voce vs objetos 2 (gelo, casco, bigorna, boleto); cortei o dedo; mao sua no chefao; olho arde jogando; quebrei o femur na moto; 24 horas sem dormir; guerra dentro de voce (3D). voce vs tamarutaca (soco mais rapido do mar).
+
+## Capa (pedido do Brian em 30/12/2026)
+Ao agendar no Metricool, sempre mande `videoCoverMilliseconds` com o instante de um quadro forte: rosto dele inteiro, texto completo e legivel, sem estragar a surpresa do final. Olhe o quadro antes de escolher.
